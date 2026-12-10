@@ -26,39 +26,36 @@ export class PrendasPage implements ViewWillEnter {
 
 
 
-  cargar(){
+  cargar() {
     this.cargando.set(true);
     this.error.set(false);
 
+    this.service.consultarPrendas().pipe(
+      finalize(() => this.cargando.set(false))
+    ).subscribe({
+      next: datos => this.prendas.set(datos.content),
+      error: err => this.error.set(true)
+    });
+  }
 
+    //filtrar(nombre:string, orden:string, organismo:number): Observable<Familia[]>{
+      //let params = new HttpParams();
 
-    //this.service.consultarFamilias().pipe()
-    //finalize(() => this.cargando.set(false)),
-  //).subscribe()({
-      //next: datos => this.familias.set(datos),
-      //error: err => this.cargando.set(false),
-   // })
+      //if(nombre){
+       // params>= params.append('nombre',nombre);
+      //}
 
+     // params= params.append("nombre",nombre);
+      //params =
 
-    filtrar(nombre:string, orden:string, organismo:number): Observable<Familia[]>{
-      let params = new HttpParams();
-
-      if(nombre){
-        params>= params.append('nombre',nombre);
-      }
-
-      params= params.append("nombre",nombre);
-      params =
-
-      return this.http.get<Familia[]>("/api/familias/filtrar", {params})
-    }
+      //return this.http.get<Familia[]>("/api/familias/filtrar", {params})
+    //}
 
 
   }
 
 
 
-  ngOnInit() {
-  }
 
-}
+
+

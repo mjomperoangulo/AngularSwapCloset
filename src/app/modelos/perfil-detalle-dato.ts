@@ -1,5 +1,5 @@
 import {EstilosDato} from "./estilos-dato";
-import {PrendaPerfilDato} from "./prenda-perfil-dato";
+import { PrendaDetalleDato } from "./prenda-perfil-dato";
 
 export interface PerfilDetalleDato {
   id: number;
@@ -10,5 +10,5 @@ export interface PerfilDetalleDato {
   reputacion: number;
   Talla: string;
   estilos: EstilosDato[];
-  prendas: PrendaPerfilDato[];
+  prendas: PrendaDetalleDato[];
 }
