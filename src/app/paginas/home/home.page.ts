@@ -2,6 +2,7 @@ import {Component, inject, OnInit, signal} from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import {
+  AlertController,
   IonAvatar,
   IonButton,
   IonButtons,
@@ -33,6 +34,10 @@ export class HomePage implements ViewWillEnter {
 
     publicaciones = signal<PrendaDato[]>([]);
     prendaService : PrendaServicio = inject(PrendaServicio);
+    private alertCtrl = inject(AlertController);
+
+
+
 
 
   constructor() {
@@ -74,6 +79,17 @@ export class HomePage implements ViewWillEnter {
           console.log(err);
         }
       })
+  }
+
+  async confirmarBorrado(p: PrendaDato): Promise<void> {
+    const alerta = await this.alertCtrl.create({
+      header: `¿Borrar ${p.nombre}?`,
+      buttons: [
+        { text: 'Cancelar', role: 'cancel' },
+        { text: 'Borrar', role: 'destructive', handler: () => this.eliminarPublicaciones(p.id) },
+      ],
+    });
+    await alerta.present();
   }
 
 

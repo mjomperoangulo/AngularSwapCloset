@@ -4,6 +4,7 @@ import {HttpClient, HttpParams} from '@angular/common/http';
 import {PaginaDato} from "../modelos/pagina-dato";
 import {inject, Injectable} from "@angular/core";
 import {PrendaDato} from "../modelos/prenda-dato";
+import {AlertController} from "@ionic/angular";
 
 @Injectable({
   providedIn: 'root'
@@ -12,6 +13,7 @@ import {PrendaDato} from "../modelos/prenda-dato";
 export class PrendaServicio {
 
   private http = inject(HttpClient);
+
 
 
   //consultarFamilias():Observable<FamiliaDato[]>{
@@ -23,6 +25,10 @@ export class PrendaServicio {
   buscarPrendas(talla:string): Observable<PaginaDato>{
     let params = new HttpParams();
 
+    if(talla !== undefined){
+      params = params.set("talla", talla);
+    }
+
     if(talla){
       params =  params.set("talla", talla);
     }
@@ -32,7 +38,7 @@ export class PrendaServicio {
 
 
   eliminarPublicaciones(id:number){
-    return this.http.delete<any>("/api/prendas/"+id);
+    return this.http.delete<void>("/api/prendas/"+id);
   }
 
 
@@ -53,6 +59,8 @@ export class PrendaServicio {
     let params = new HttpParams()
       .set('page', pagina)
       .set('size', 20);
+
+
 
     if (idCategoria) params = params.set('idCategoria', idCategoria);
     if (talla) params = params.set('talla', talla);
