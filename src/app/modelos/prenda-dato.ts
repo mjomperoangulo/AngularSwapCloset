@@ -1,5 +1,10 @@
 import {PerfilDetalleDato} from "./perfil-detalle-dato";
 
+export interface RespuestaApi {
+  content:PrendaDato[];
+}
+
+
 export interface PrendaDato {
   id: number;
   nombre: string;

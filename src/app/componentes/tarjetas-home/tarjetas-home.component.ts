@@ -22,16 +22,6 @@ import {pencil} from "ionicons/icons";
 export class TarjetasHomeComponent {
 
 
-  tarjetas = [
-    { id:1, nombre: 'Sudadera de Leopardo', imagen: 'assets/icon/sudaderatipo.png', tipo: 'Intercambio' ,ruta: '/app/detalle-prenda' },
-    { id:2,nombre: 'Conjunto Camisa + Chandal Puma', imagen: 'assets/icon/Prestamoimagen(1).png', tipo: 'Préstamo' ,ruta: '/app/detalle-prendaprestamo' },
-    { id:3,nombre: 'Sudadera de Leopardo', imagen: 'assets/icon/sudaderatipo.png', tipo: 'Intercambio',ruta: '/app/detalle-prenda' },
-    { id:4,nombre: 'Bolso de marca', imagen: 'assets/icon/bolso.jpg', tipo: 'Préstamo' ,ruta: '/app/detalle-prendaprestamo' },
-    { id:5,nombre: 'Sudadera de Leopardo', imagen: 'assets/icon/sudaderatipo.png', tipo: 'Préstamo' ,ruta: '/app/detalle-prendaprestamo' },
-    { id:6,nombre: 'Sudadera de Leopardo', imagen: 'assets/icon/sudaderatipo.png', tipo: 'Intercambio',ruta: '/app/detalle-prenda' }
-  ];
-
-
 
   constructor() {
     addIcons({

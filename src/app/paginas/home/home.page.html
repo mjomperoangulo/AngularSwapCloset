@@ -42,22 +42,22 @@
         <div class="lista-devoluciones">
 
 
-          @for (prestamo of proximasDevoluciones; track prestamo.nombre){
+<!--          @for (prestamo of proximasDevoluciones; track prestamo.nombre){-->
 
-          <div class="devolucion-card">
-            <img src="assets/icon/camiseta.jpg" alt="Prenda">
+<!--          <div class="devolucion-card">-->
+<!--            <img src="assets/icon/camiseta.jpg" alt="Prenda">-->
 
-            <div class="devolucion-info">
-              <h3>{{ prestamo.nombre }}</h3>
-              <p>Propietario: {{ prestamo.propietario }}</p>
-            </div>
+<!--            <div class="devolucion-info">-->
+<!--              <h3>{{ prestamo.nombre }}</h3>-->
+<!--              <p>Propietario: {{ prestamo.propietario }}</p>-->
+<!--            </div>-->
 
-            <span class="dias-restantes">
-              QUEDAN {{ prestamo.dias }} DÍAS
-            </span>
-          </div>
+<!--            <span class="dias-restantes">-->
+<!--              QUEDAN {{ prestamo.dias }} DÍAS-->
+<!--            </span>-->
+<!--          </div>-->
 
-          }
+<!--          }-->
           <a class="historial" routerLink="/app/historial" (click)="cerrarDevoluciones()">Ver todo mi historial de préstamos</a>
         </div>
 
@@ -71,14 +71,47 @@
 
 
   <div class="filtros">
-    <ion-button class="todo">Todo</ion-button>
-    <ion-button class="prestamo">Préstamo</ion-button>
-    <ion-button class="intercambio">Intercambio</ion-button>
-    <ion-button class="casual">Casual</ion-button>
-    <ion-button class="deporte">Deporte</ion-button>
+    <ion-button class="todo" (click)="this.cargarPublicaciones('XL')">XL</ion-button>
+    <ion-button class="prestamo" (click)="this.cargarPublicaciones('L')">L</ion-button>
+    <ion-button class="intercambio" (click)="this.cargarPublicaciones('M')">M</ion-button>
+    <ion-button class="casual" (click)="this.cargarPublicaciones('S')">S</ion-button>
+    <ion-button class="deporte" (click)="this.cargarPublicaciones('XS')">XS</ion-button>
   </div>
 
 
-  <app-tarjetas-home></app-tarjetas-home>
+
+  <div>
+    @for (p of publicaciones(); track p.id){
+
+
+
+      <ion-card class="entrada" >
+        <ion-icon name="pencil" class="opciones-card"></ion-icon>
+        <ion-card-header>
+          <ion-card-title>{{p.nombre}}</ion-card-title>
+          <ion-card-subtitle>{{p.marca}}</ion-card-subtitle>
+        </ion-card-header>
+        <ion-card-content>
+          <ion-card-subtitle>{{p.talla}}</ion-card-subtitle>
+          <ion-card-subtitle>{{p.estado}}</ion-card-subtitle>
+          <ion-button color="danger" (click)="eliminar(p.id)">x</ion-button>
+        </ion-card-content>
+      </ion-card>
+
+
+
+
+
+
+
+
+    }
+  </div>
+
+
+
+
+
+
 
 </ion-content>

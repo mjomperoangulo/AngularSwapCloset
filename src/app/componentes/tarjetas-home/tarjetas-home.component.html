@@ -1,23 +1,21 @@
 
 
 <div class="contenedor-tarjetas">
+<!--  [style.&#45;&#45;orden]="i"-->
+<!--    <ion-card class="entrada"   [routerLink]="tarjeta.ruta">-->
 
-  @for (tarjeta of tarjetas; track tarjeta.id; let i = $index) {
+<!--      <ion-icon name="pencil" class="opciones-card"></ion-icon>-->
 
-    <ion-card class="entrada" [style.--orden]="i"  [routerLink]="tarjeta.ruta">
+<!--      <img [src] = "tarjeta.imagen" [alt]="tarjeta.nombre"/>-->
 
-      <ion-icon name="pencil" class="opciones-card"></ion-icon>
+<!--      <ion-card-header>-->
+<!--        <ion-card-title>{{tarjeta.nombre}}</ion-card-title>-->
+<!--        <ion-button-->
+<!--          [class.prestamo]="tarjeta.tipo === 'Préstamo'"-->
+<!--          [class.intercambio]="tarjeta.tipo === 'Intercambio'">-->
+<!--          {{tarjeta.tipo}}</ion-button>-->
+<!--      </ion-card-header>-->
+<!--    </ion-card>-->
 
-      <img [src] = "tarjeta.imagen" [alt]="tarjeta.nombre"/>
 
-      <ion-card-header>
-        <ion-card-title>{{tarjeta.nombre}}</ion-card-title>
-        <ion-button
-          [class.prestamo]="tarjeta.tipo === 'Préstamo'"
-          [class.intercambio]="tarjeta.tipo === 'Intercambio'">
-          {{tarjeta.tipo}}</ion-button>
-      </ion-card-header>
-    </ion-card>
-
-  }
 </div>

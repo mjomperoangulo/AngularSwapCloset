@@ -18,6 +18,27 @@ export class PrendaServicio {
 
   //return this.http.get<FamiliaDato[]>('http:/api/familias')//
 
+
+
+  buscarPrendas(talla:string): Observable<PaginaDato>{
+    let params = new HttpParams();
+
+    if(talla){
+      params =  params.set("talla", talla);
+    }
+
+    return this.http.get<PaginaDato>("/api/prendas", { params: params });
+  }
+
+
+  eliminarPublicaciones(id:number){
+    return this.http.delete<any>("/api/prendas/"+id);
+  }
+
+
+
+
+
   consultarPrendas(
 
 
