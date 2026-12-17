@@ -9,7 +9,7 @@ import {
   IonCard, IonCardContent, IonCardHeader, IonCardSubtitle, IonCardTitle,
   IonContent,
   IonHeader,
-  IonIcon, IonModal,
+  IonIcon, IonImg, IonModal,
   IonSearchbar,
   IonTitle,
   IonToolbar, ViewWillEnter
@@ -28,7 +28,7 @@ import {PrendaDato} from "../../modelos/prenda-dato";
   selector: 'app-home',
   templateUrl: './home.page.html',
   styleUrls: ['./home.page.scss'],
-  imports: [IonContent, CommonModule, FormsModule, TarjetasHomeComponent, IonButton, IonIcon, IonModal, IonSearchbar, IonAvatar, RouterLink, IonCard, IonCardHeader, IonCardTitle, IonCardContent, IonCardSubtitle, IonTitle]
+  imports: [IonContent, CommonModule, FormsModule, TarjetasHomeComponent, IonButton, IonIcon, IonModal, IonSearchbar, IonAvatar, RouterLink, IonCard, IonCardHeader, IonCardTitle, IonCardContent, IonCardSubtitle, IonTitle, IonImg]
 })
 export class HomePage implements ViewWillEnter {
 

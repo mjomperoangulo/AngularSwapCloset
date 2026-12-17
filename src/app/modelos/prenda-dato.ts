@@ -13,6 +13,7 @@ export interface PrendaDato {
   tipo: number;
   estado: string;
   fechaPublicacion: string;
+  fotos: FotoPrendaDato[];
 }
 
 export interface FotoPrendaDato {

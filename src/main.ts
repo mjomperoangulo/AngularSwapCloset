@@ -5,6 +5,7 @@ import { IonicRouteStrategy, provideIonicAngular } from '@ionic/angular';
 import { routes } from './app/app.routes';
 import { AppComponent } from './app/app.component';
 import {provideHttpClient, withInterceptors} from "@angular/common/http";
+import {jwtInterceptor} from "./app/interceptors/jwt.interceptor";
 
 provideIonicAngular({ mode: 'ios', backButtonText: 'Atrás' }),
 
@@ -13,6 +14,6 @@ bootstrapApplication(AppComponent, {
     { provide: RouteReuseStrategy, useClass: IonicRouteStrategy },
     provideIonicAngular(),
     provideRouter(routes, withPreloading(PreloadAllModules), withComponentInputBinding()),
-    provideHttpClient(withInterceptors([])),
+    provideHttpClient(withInterceptors([jwtInterceptor])),
   ],
 });

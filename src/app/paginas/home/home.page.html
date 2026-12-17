@@ -89,6 +89,7 @@
         <ion-icon name="pencil" class="opciones-card"></ion-icon>
         <ion-card-header>
           <ion-card-title>{{p.nombre}}</ion-card-title>
+          <ion-img [src]="p.fotos?.[0]?.url"></ion-img>
           <ion-card-subtitle>{{p.marca}}</ion-card-subtitle>
         </ion-card-header>
         <ion-card-content>
